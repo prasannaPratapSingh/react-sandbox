@@ -1,11 +1,11 @@
-const express = require('express');  // was 'ecpress' typo
-const { addJob } = require('../queues/producer');  // was importing from wrong file
+const express = require('express');
+const { addJob } = require('../queues/producer');
 const jobQueue = require('../queues/jobQueue');
 
 const router = express.Router();
 
-// POST /execute
-router.post('/execute', async (req, res) => {  // missing async
+
+router.post('/execute', async (req, res) => {
     const { code } = req.body;
 
     if (!code || code.trim() === '') {
@@ -20,8 +20,8 @@ router.post('/execute', async (req, res) => {  // missing async
     res.json({ jobId });
 })
 
-// GET /result/:jobId  
-router.get('/result/:jobId', async (req, res) => {  // missing : before jobId, missing async
+
+router.get('/result/:jobId', async (req, res) => {
     const { jobId } = req.params;
     const job = await jobQueue.getJob(jobId);
 
@@ -29,7 +29,7 @@ router.get('/result/:jobId', async (req, res) => {  // missing : before jobId, m
         return res.status(404).json({ error: 'Job not found' })
     }
 
-    const state = await job.getState();  // was missing await
+    const state = await job.getState();
 
     if (state === 'completed') {
         res.json({ status: 'completed', result: job.returnvalue });
