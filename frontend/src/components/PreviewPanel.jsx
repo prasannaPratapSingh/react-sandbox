@@ -12,7 +12,7 @@ const PreviewPanel = ({ previewUrl, logs, status }) => {
       background: '#0e0e10',
       borderLeft: '1px solid var(--border-color)'
     }}>
-      {/* Header */}
+      {}
       <div style={{ 
         padding: '12px 20px', 
         borderBottom: '1px solid var(--border-color)',
@@ -44,7 +44,7 @@ const PreviewPanel = ({ previewUrl, logs, status }) => {
         )}
       </div>
 
-      {/* Main Preview */}
+      {}
       <div style={{ flex: 1, position: 'relative', background: '#fff' }}>
         {status === 'executing' && (
           <div style={{ 
@@ -85,7 +85,7 @@ const PreviewPanel = ({ previewUrl, logs, status }) => {
         )}
       </div>
 
-      {/* Logs Section */}
+      {}
       <div style={{ 
         borderTop: '1px solid var(--border-color)',
         background: 'var(--bg-sidebar)',
