@@ -49,7 +49,7 @@ export default function App() {
 
 function App() {
   const [code, setCode] = useState(DEFAULT_CODE);
-  const [status, setStatus] = useState('idle'); // idle, executing, completed, error
+  const [status, setStatus] = useState('idle');
   const [jobId, setJobId] = useState(null);
   const [result, setResult] = useState({ previewUrl: '', logs: '' });
   const pollingInterval = useRef(null);
@@ -115,7 +115,7 @@ function App() {
 
   return (
     <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* Navbar */}
+      {}
       <header style={{ 
         height: '56px', 
         background: 'var(--bg-header)', 
@@ -172,9 +172,9 @@ function App() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {}
       <main style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
-        {/* Sidebar */}
+        {}
         <aside style={{ 
           width: '50px', 
           background: 'var(--bg-sidebar)', 
@@ -187,10 +187,10 @@ function App() {
         }}>
           <Layers size={20} color="var(--accent-primary)" />
           <div style={{ width: '20px', height: '1px', background: 'var(--border-color)' }} />
-          {/* Add more icons if needed */}
+          {}
         </aside>
 
-        {/* Editor & Preview Split */}
+        {}
         <div style={{ flex: 1, display: 'flex' }}>
           <div style={{ flex: 1, position: 'relative' }}>
             <CodeEditor code={code} onChange={setCode} />

@@ -28,14 +28,14 @@ const runContainer = async (code) => {
         const assignedPort = containerInfo.NetworkSettings.Ports['3001/tcp'][0].HostPort
         const previewUrl = `http://localhost:${assignedPort}`
 
-        // wait until preview server starts, then return immediately
+
         const logs = await waitForBuild(container, 120000)
 
         return { previewUrl, logs, containerId: container.id }
 
     } catch (err) {
-        // only cleanup on error
-        // on success, container stays alive to serve the preview
+
+
         if (container) {
             try { await container.stop() } catch (_) {}
             await container.remove()
@@ -63,7 +63,7 @@ const waitForBuild = (container, timeout) => {
                 const text = chunk.toString('utf8')
                 logs.push(text)
 
-                // preview server started = build is done
+
                 if (text.includes('Local:')) {
                     clearTimeout(timer)
                     resolve(logs.join(''))

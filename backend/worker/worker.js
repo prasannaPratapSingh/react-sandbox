@@ -29,7 +29,7 @@ const worker = new Worker('code-execution', async (job) => {
 })
 
 
-// lifecycle events — good for debugging
+
 worker.on('active', (job) => {
     console.log(`Job ${job.id} started`)
 })

@@ -1,4 +1,4 @@
-# docker-compose.yml
+
 services:
 
   redis:
@@ -6,7 +6,7 @@ services:
     ports:
       - "6379:6379"
     volumes:
-      - redis-data:/data    # persist redis data between restarts
+      - redis-data:/data
     restart: unless-stopped
 
   api:
@@ -16,7 +16,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - REDIS_HOST=redis    # use service name, not localhost
+      - REDIS_HOST=redis
     depends_on:
       - redis
     restart: unless-stopped
@@ -30,7 +30,7 @@ services:
     depends_on:
       - redis
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock  # docker out of docker
+      - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
 
 volumes:
